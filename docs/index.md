@@ -43,7 +43,7 @@ features:
 ## Ready in four commands
 
 ```bash
-git clone https://github.com/applicanttrackingsystem/open-applicant-tracking-system.git open-ats
+git clone https://github.com/applicanttrackingsystem/open-source-applicant-tracking-system.git open-ats
 cd open-ats && composer install && composer setup
 php artisan app:install --demo
 composer start

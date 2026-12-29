@@ -9,12 +9,12 @@
 A free applicant tracking system for companies and recruitment agencies.<br>
 You install it on your own computer or server.
 
-[![Tests](https://github.com/applicanttrackingsystem/open-applicant-tracking-system/actions/workflows/tests.yml/badge.svg)](https://github.com/applicanttrackingsystem/open-applicant-tracking-system/actions/workflows/tests.yml)
+[![Tests](https://github.com/applicanttrackingsystem/open-source-applicant-tracking-system/actions/workflows/tests.yml/badge.svg)](https://github.com/applicanttrackingsystem/open-source-applicant-tracking-system/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1976d2)](LICENSE)
 [![PHP 8.4+](https://img.shields.io/badge/PHP-8.4%2B-1976d2)](#before-you-start)
 [![MySQL 8+](https://img.shields.io/badge/MySQL-8%2B-1976d2)](#where-the-database-is)
 
-[**Documentation**](https://applicanttrackingsystem.github.io/open-applicant-tracking-system/) ·
+[**Documentation**](https://applicanttrackingsystem.github.io/open-source-applicant-tracking-system/) ·
 [Install](#install) ·
 [First sign-in](#first-sign-in) ·
 [Features](#features) ·
@@ -42,7 +42,7 @@ If a program is missing, [this page](docs/start/install.md#before-you-start) sho
 ### Step 1. Get the files
 
 ```bash
-git clone https://github.com/applicanttrackingsystem/open-applicant-tracking-system.git open-ats
+git clone https://github.com/applicanttrackingsystem/open-source-applicant-tracking-system.git open-ats
 cd open-ats
 composer install
 composer setup
@@ -159,7 +159,7 @@ Also in the box: email from your own mailbox, interviews by link, automations, r
 
 ## Documentation
 
-Website: **https://applicanttrackingsystem.github.io/open-applicant-tracking-system/**
+Website: **https://applicanttrackingsystem.github.io/open-source-applicant-tracking-system/**
 
 The same pages are in the folder [`docs`](docs), so you can read them here:
 
@@ -180,7 +180,7 @@ The same pages are in the folder [`docs`](docs), so you can read them here:
 | The page has no colors | Run `composer setup` again |
 | `Address already in use` | Another program uses port 8000. Stop it first |
 
-More answers: [Fix a problem](docs/help/problems.md). You can also [open an issue](https://github.com/applicanttrackingsystem/open-applicant-tracking-system/issues).
+More answers: [Fix a problem](docs/help/problems.md). You can also [open an issue](https://github.com/applicanttrackingsystem/open-source-applicant-tracking-system/issues).
 
 ## Help the project
 

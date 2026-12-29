@@ -35,7 +35,7 @@ If `php -v` or `node -v` shows an older version than the table, get a newer one 
 ## Step 1. Get the files
 
 ```bash
-git clone https://github.com/applicanttrackingsystem/open-applicant-tracking-system.git open-ats
+git clone https://github.com/applicanttrackingsystem/open-source-applicant-tracking-system.git open-ats
 cd open-ats
 ```
 

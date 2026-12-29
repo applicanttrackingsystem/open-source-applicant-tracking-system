@@ -40,6 +40,6 @@ Sign in and change this password immediately.
 
 ## Ask for help
 
-Open an issue on [GitHub](https://github.com/applicanttrackingsystem/open-applicant-tracking-system/issues). Tell us what you did, what you expected and what you saw. Remove names, emails and passwords first.
+Open an issue on [GitHub](https://github.com/applicanttrackingsystem/open-source-applicant-tracking-system/issues). Tell us what you did, what you expected and what you saw. Remove names, emails and passwords first.
 
-Do not report a security problem in an issue. Read [SECURITY.md](https://github.com/applicanttrackingsystem/open-applicant-tracking-system/blob/main/SECURITY.md).
+Do not report a security problem in an issue. Read [SECURITY.md](https://github.com/applicanttrackingsystem/open-source-applicant-tracking-system/blob/main/SECURITY.md).

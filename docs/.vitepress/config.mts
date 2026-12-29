@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitepress'
 
-const repo = 'https://github.com/applicanttrackingsystem/open-applicant-tracking-system'
+const repo = 'https://github.com/applicanttrackingsystem/open-source-applicant-tracking-system'
 const page = (text: string, link: string) => ({ text, link })
 
 export default defineConfig({
@@ -8,10 +8,10 @@ export default defineConfig({
   description: 'A free applicant tracking system. Install it on your own server.',
   lang: 'en',
   // A custom domain or a root site needs DOCS_BASE=/
-  base: process.env.DOCS_BASE ?? '/open-applicant-tracking-system/',
+  base: process.env.DOCS_BASE ?? '/open-source-applicant-tracking-system/',
   cleanUrls: true,
   lastUpdated: true,
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${process.env.DOCS_BASE ?? '/open-applicant-tracking-system/'}favicon.svg` }]],
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${process.env.DOCS_BASE ?? '/open-source-applicant-tracking-system/'}favicon.svg` }]],
   themeConfig: {
     search: { provider: 'local' },
     socialLinks: [{ icon: 'github', link: repo }],
