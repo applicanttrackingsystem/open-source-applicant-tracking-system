@@ -1,3 +1,7 @@
+---
+description: "Set up email for Open ATS."
+---
+
 # Email
 
 There are two different email settings.

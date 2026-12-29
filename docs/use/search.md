@@ -1,3 +1,7 @@
+---
+description: "Search your candidate database by skills, place, experience or plain words."
+---
+
 # Search
 
 There are three ways to search.

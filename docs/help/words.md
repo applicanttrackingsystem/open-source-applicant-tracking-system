@@ -1,3 +1,7 @@
+---
+description: "The words that the Open ATS manual uses."
+---
+
 # Words we use
 
 Each word has one meaning in this manual.

@@ -1,3 +1,7 @@
+---
+description: "Let Open ATS do a task when something occurs."
+---
+
 # Automations
 
 An automation does a task when something occurs.

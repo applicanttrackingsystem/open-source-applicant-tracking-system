@@ -1,3 +1,7 @@
+---
+description: "Plan calls, meetings, interviews and tasks in a calendar."
+---
+
 # Activities
 
 An activity is a call, meeting, interview, email or task with a date.

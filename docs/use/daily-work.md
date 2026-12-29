@@ -1,3 +1,7 @@
+---
+description: "One hire from the first call to the first day in Open ATS."
+---
+
 # Daily work, start to finish
 
 This page shows one hire from the first call to the first day. Each step has a link to more details.

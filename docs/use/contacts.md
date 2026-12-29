@@ -1,3 +1,7 @@
+---
+description: "Manage client contacts and give guests a private read-only page."
+---
+
 # Contacts and guests
 
 A **contact** is a person at a client. A **guest** is a contact who can open a private page to see jobs and candidates.

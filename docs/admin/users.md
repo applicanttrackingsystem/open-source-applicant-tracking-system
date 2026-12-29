@@ -1,3 +1,7 @@
+---
+description: "Add users and set roles and permissions."
+---
+
 # Users and roles
 
 ## Add a user

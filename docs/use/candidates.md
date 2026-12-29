@@ -1,3 +1,7 @@
+---
+description: "Add candidates, read resumes, merge duplicates and use folders and tags."
+---
+
 # Candidates
 
 ![The candidate list](/images/candidates.webp)

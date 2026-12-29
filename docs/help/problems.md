@@ -1,3 +1,7 @@
+---
+description: "Fix common problems in Open ATS."
+---
+
 # Fix a problem
 
 First open **Administration > Support**. It checks the database, files, email, AI and upload size.

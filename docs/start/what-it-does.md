@@ -1,3 +1,7 @@
+---
+description: "All functions of Open ATS: jobs, candidates, pipeline, interviews, reports, career page and API."
+---
+
 # What Open ATS does
 
 Open ATS keeps your jobs and candidates in one place. It shows the stage of each candidate for each job.

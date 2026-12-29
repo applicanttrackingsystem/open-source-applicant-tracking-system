@@ -1,3 +1,7 @@
+---
+description: "Turn off the parts that you do not use."
+---
+
 # Features
 
 You can turn off the parts that you do not use. Open **Administration > Features**. A feature that is off does not show in the menu, and nobody can open its pages.

@@ -1,17 +1,53 @@
 import { defineConfig } from 'vitepress'
 
 const repo = 'https://github.com/applicanttrackingsystem/open-source-applicant-tracking-system'
+const base = process.env.DOCS_BASE ?? '/open-source-applicant-tracking-system/'
+const site = `https://applicanttrackingsystem.github.io${base}`
+const summary = 'Open ATS is a free, open source applicant tracking system (ATS) and recruitment software that you host on your own server.'
 const page = (text: string, link: string) => ({ text, link })
 
 export default defineConfig({
   title: 'Open ATS',
-  description: 'A free applicant tracking system. Install it on your own server.',
+  titleTemplate: ':title | Open ATS, open source applicant tracking system',
+  description: summary,
   lang: 'en',
   // A custom domain or a root site needs DOCS_BASE=/
-  base: process.env.DOCS_BASE ?? '/open-source-applicant-tracking-system/',
+  base,
   cleanUrls: true,
   lastUpdated: true,
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${process.env.DOCS_BASE ?? '/open-source-applicant-tracking-system/'}favicon.svg` }]],
+  sitemap: { hostname: site },
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+    ['meta', { name: 'keywords', content: 'open source applicant tracking system, open source ATS, free ATS, self-hosted ATS, recruitment software, hiring software, Laravel ATS' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: 'Open ATS' }],
+    ['meta', { property: 'og:image', content: `${site}images/home.webp` }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+  ],
+  transformPageData(data) {
+    const url = site + data.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    const title = data.frontmatter.layout === 'home' ? 'Open ATS, open source applicant tracking system' : `${data.title} | Open ATS`
+    data.frontmatter.head ??= []
+    data.frontmatter.head.push(
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: data.description || summary }],
+    )
+    if (data.relativePath === 'index.md') {
+      data.frontmatter.head.push(['script', { type: 'application/ld+json' }, JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'Open ATS',
+        description: summary,
+        url: site,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Linux, macOS, Windows',
+        license: `${repo}/blob/main/LICENSE`,
+        offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      })])
+    }
+  },
   themeConfig: {
     search: { provider: 'local' },
     socialLinks: [{ icon: 'github', link: repo }],
@@ -19,13 +55,14 @@ export default defineConfig({
     footer: { message: 'MIT License' },
     nav: [
       page('Install', '/start/install'),
+      page('How it works', '/start/how-it-works'),
       page('Use', '/use/daily-work'),
       page('Administration', '/admin/users'),
       page('Server', '/server/go-live'),
       page('Help', '/help/problems'),
     ],
     sidebar: [
-      { text: 'Start', items: [page('What Open ATS does', '/start/what-it-does'), page('Install', '/start/install'), page('Sign in for the first time', '/start/sign-in'), page('Try the sample agency', '/start/sample')] },
+      { text: 'Start', items: [page('What Open ATS does', '/start/what-it-does'), page('How it works', '/start/how-it-works'), page('Install', '/start/install'), page('Sign in for the first time', '/start/sign-in'), page('Try the sample agency', '/start/sample')] },
       {
         text: 'Use',
         items: [

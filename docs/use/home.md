@@ -1,3 +1,7 @@
+---
+description: "The Home page shows your activities, new candidates and team results."
+---
+
 # Home
 
 Home is the first page after you sign in.

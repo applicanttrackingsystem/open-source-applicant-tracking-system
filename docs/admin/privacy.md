@@ -1,3 +1,7 @@
+---
+description: "Candidate privacy, personal data and activity logs."
+---
+
 # Privacy and logs
 
 Candidate data is personal data. The law in your country can give people the right to see, correct and delete it.

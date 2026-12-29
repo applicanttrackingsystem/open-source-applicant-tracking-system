@@ -1,3 +1,7 @@
+---
+description: "Recruitment reports with charts and CSV files: funnel, sources and time to hire."
+---
+
 # Reports
 
 ![The recruitment funnel](/images/report-funnel.webp)

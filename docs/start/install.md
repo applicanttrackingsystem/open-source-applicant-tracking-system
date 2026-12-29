@@ -1,3 +1,7 @@
+---
+description: "Install the free Open ATS applicant tracking system on Mac, Linux or Windows with PHP and MySQL."
+---
+
 # Install
 
 You can install Open ATS in about 10 minutes. You type a few commands. The installer does the other work.

@@ -1,3 +1,7 @@
+---
+description: "Import clients, jobs, contacts and candidates from CSV files."
+---
+
 # Import data
 
 You can bring clients, jobs, contacts and candidates from CSV files.

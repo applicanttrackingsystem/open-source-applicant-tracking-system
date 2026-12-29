@@ -1,3 +1,7 @@
+---
+description: "The Open ATS API and webhooks."
+---
+
 # API and webhooks
 
 The API lets other software read and add records.

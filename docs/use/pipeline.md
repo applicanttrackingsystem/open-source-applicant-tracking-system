@@ -1,3 +1,7 @@
+---
+description: "Move candidates through hiring stages in a list or on a board."
+---
+
 # Pipeline and matches
 
 A **match** is one candidate on one job. A **pipeline** is the list of stages that a match goes through.

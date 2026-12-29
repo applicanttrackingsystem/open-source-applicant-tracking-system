@@ -1,3 +1,7 @@
+---
+description: "Record hired people, start dates, probation and leave."
+---
+
 # Placements or employees
 
 When a match gets to **Hired**, the person shows on this page. A company workspace calls it **Employees**.

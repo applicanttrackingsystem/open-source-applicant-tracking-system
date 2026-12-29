@@ -1,3 +1,7 @@
+---
+description: "Fill Open ATS with sample jobs and candidates to try it."
+---
+
 # Try the sample agency
 
 You can fill a new installation with sample records. The sample agency has 6 clients, 12 jobs and 36 candidates. All people and companies are invented.

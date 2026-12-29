@@ -1,3 +1,7 @@
+---
+description: "What Open ATS does not do."
+---
+
 # Limits
 
 We tell you here what Open ATS does not do, so that you can decide before you install it.

@@ -1,3 +1,7 @@
+---
+description: "Ask an optional AI assistant about a candidate or a job."
+---
+
 # Copilot
 
 Copilot is an AI assistant that can read the records you give to it.

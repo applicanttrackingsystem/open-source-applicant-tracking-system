@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 916 356" role="img" aria-labelledby="t d" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<title id="t">How to install Open ATS</title><desc id="d">Five steps from download to first sign-in.</desc>
+<rect width="916" height="356" rx="16" fill="#f5f8fc"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1976d2"/></marker></defs>
+<path d="M288 90.0H322" stroke="#1976d2" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M592 90.0H626" stroke="#1976d2" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M762.0 160V194" stroke="#1976d2" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<path d="M628 266.0H594" stroke="#1976d2" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="24" y="24" width="260" height="132" rx="12" fill="#fff" stroke="#cfddee"/>
+<circle cx="54" cy="56" r="15" fill="#1565c0"/><text x="54" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text>
+<text x="78" y="62" font-size="17" font-weight="700" fill="#10233d">Get the files</text>
+<text x="42" y="96" font-size="14" fill="#465a75">git clone, then composer</text>
+<text x="42" y="116" font-size="14" fill="#465a75">install and composer setup.</text>
+<rect x="328" y="24" width="260" height="132" rx="12" fill="#fff" stroke="#cfddee"/>
+<circle cx="358" cy="56" r="15" fill="#1565c0"/><text x="358" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">2</text>
+<text x="382" y="62" font-size="17" font-weight="700" fill="#10233d">Set database</text>
+<text x="346" y="96" font-size="14" fill="#465a75">Enter your MySQL user and</text>
+<text x="346" y="116" font-size="14" fill="#465a75">password in .env.</text>
+<rect x="632" y="24" width="260" height="132" rx="12" fill="#fff" stroke="#cfddee"/>
+<circle cx="662" cy="56" r="15" fill="#1565c0"/><text x="662" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3</text>
+<text x="686" y="62" font-size="17" font-weight="700" fill="#10233d">Run installer</text>
+<text x="650" y="96" font-size="14" fill="#465a75">php artisan app:install. Add</text>
+<text x="650" y="116" font-size="14" fill="#465a75">--demo for sample records.</text>
+<rect x="632" y="200" width="260" height="132" rx="12" fill="#fff" stroke="#cfddee"/>
+<circle cx="662" cy="232" r="15" fill="#1565c0"/><text x="662" y="237" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4</text>
+<text x="686" y="238" font-size="17" font-weight="700" fill="#10233d">Start</text>
+<text x="650" y="272" font-size="14" fill="#465a75">Run composer start.</text>
+<rect x="328" y="200" width="260" height="132" rx="12" fill="#fff" stroke="#cfddee"/>
+<circle cx="358" cy="232" r="15" fill="#1565c0"/><text x="358" y="237" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">5</text>
+<text x="382" y="238" font-size="17" font-weight="700" fill="#10233d">Sign in</text>
+<text x="346" y="272" font-size="14" fill="#465a75">Open the /login page in your</text>
+<text x="346" y="292" font-size="14" fill="#465a75">browser.</text>
+</svg>

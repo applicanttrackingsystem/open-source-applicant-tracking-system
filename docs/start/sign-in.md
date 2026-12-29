@@ -1,3 +1,7 @@
+---
+description: "Sign in to Open ATS for the first time and choose a company or agency workspace."
+---
+
 # Sign in for the first time
 
 1. Open the address of your app and add `/login`. On your own computer this is `http://127.0.0.1:8000/login`.

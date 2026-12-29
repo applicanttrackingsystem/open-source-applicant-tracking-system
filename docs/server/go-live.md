@@ -1,3 +1,7 @@
+---
+description: "Put Open ATS on your own server for your team."
+---
+
 # Go live
 
 Use this page to put Open ATS on a server for your team.

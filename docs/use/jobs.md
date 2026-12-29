@@ -1,3 +1,7 @@
+---
+description: "Make, publish and manage job openings."
+---
+
 # Jobs
 
 ![The job list](/images/jobs.webp)

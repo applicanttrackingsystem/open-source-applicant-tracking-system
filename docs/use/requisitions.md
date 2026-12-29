@@ -1,3 +1,7 @@
+---
+description: "Ask for a new job and get approval."
+---
+
 # Job requisitions
 
 A requisition asks for permission to open a job.

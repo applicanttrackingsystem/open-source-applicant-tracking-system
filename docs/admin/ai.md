@@ -1,3 +1,7 @@
+---
+description: "Connect Claude, ChatGPT, Gemini or a model on your own computer. AI is optional."
+---
+
 # AI
 
 AI is optional. It helps with Copilot, search in plain words, interview questions and summaries.

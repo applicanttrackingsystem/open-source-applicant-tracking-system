@@ -1,3 +1,7 @@
+---
+description: "Read and send candidate email from your own mailbox."
+---
+
 # Inbox
 
 The Inbox shows your email with candidates and contacts.

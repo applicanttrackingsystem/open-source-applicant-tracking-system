@@ -1,3 +1,7 @@
+---
+description: "Keep clients or departments with their jobs, contacts and files."
+---
+
 # Clients or departments
 
 A client is a company that you hire for. In a company workspace this page shows departments.

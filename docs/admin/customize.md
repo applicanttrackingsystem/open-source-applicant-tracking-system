@@ -1,3 +1,7 @@
+---
+description: "Change pipelines, fields and words in your workspace."
+---
+
 # Customize the workspace
 
 Open **Administration > Customization**.

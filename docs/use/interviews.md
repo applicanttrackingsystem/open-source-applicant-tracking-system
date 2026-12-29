@@ -1,3 +1,7 @@
+---
+description: "Plan interviews, send questions by link and use scorecards."
+---
+
 # Interviews and scorecards
 
 ![The interviews of one candidate](/images/candidate-interview.webp)

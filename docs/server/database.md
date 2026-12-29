@@ -1,3 +1,7 @@
+---
+description: "The MySQL database and SQL files of Open ATS."
+---
+
 # Database and SQL files
 
 Your records are in your own MySQL server. The installer makes the database and all tables. Usually you do not need the SQL files.

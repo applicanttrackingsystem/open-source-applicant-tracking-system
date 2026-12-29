@@ -1,11 +1,15 @@
 ---
 layout: home
+title: "Open ATS: open source applicant tracking system"
+titleTemplate: false
+description: Open ATS is a free, open source applicant tracking system and recruitment software. Host it on your own server and keep your data.
 hero:
   name: Open ATS
-  text: Hire people. Keep your data.
-  tagline: A free applicant tracking system for companies and recruitment agencies. You install it on your own server.
+  text: Open source applicant tracking system
+  tagline: Hire people. Keep your data. Free recruitment software for companies and recruitment agencies. You install it on your own server.
   actions:
     - { theme: brand, text: Install in 5 steps, link: /start/install }
+    - { theme: alt, text: How it works, link: /start/how-it-works }
     - { theme: alt, text: See what it does, link: /start/what-it-does }
 features:
   - { title: Jobs and pipeline, details: 'See each candidate and stage in a list or on a board.', link: /use/pipeline }
@@ -15,6 +19,14 @@ features:
   - { title: Reports, details: 'See your funnel, your sources and the time to hire. Download each report as a file.', link: /use/reports }
   - { title: AI if you want it, details: 'Connect Claude, ChatGPT, Gemini or a model on your own computer. All other parts work without AI.', link: /admin/ai }
 ---
+
+<div class="shot">
+
+## From a new job to a hired person
+
+![Flow of the hiring process in eight steps](/images/hiring-flow.svg)
+
+</div>
 
 <div class="shot">
 

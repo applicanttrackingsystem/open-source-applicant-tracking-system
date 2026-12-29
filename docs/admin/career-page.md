@@ -1,3 +1,7 @@
+---
+description: "Publish jobs on your own career page and job boards."
+---
+
 # Career page and job boards
 
 The career page is a public page with your open jobs. People apply there and go directly to the job in Open ATS.

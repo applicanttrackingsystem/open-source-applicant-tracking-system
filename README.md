@@ -2,11 +2,11 @@
 
 <img src="docs/public/favicon.svg" width="72" height="72" alt="">
 
-# Open ATS
+# Open ATS: open source applicant tracking system
 
 **Hire people. Keep your data.**
 
-A free applicant tracking system for companies and recruitment agencies.<br>
+A free, self-hosted ATS and recruitment software for companies and recruitment agencies.<br>
 You install it on your own computer or server.
 
 [![Tests](https://github.com/applicanttrackingsystem/open-source-applicant-tracking-system/actions/workflows/tests.yml/badge.svg)](https://github.com/applicanttrackingsystem/open-source-applicant-tracking-system/actions/workflows/tests.yml)
@@ -23,6 +23,12 @@ You install it on your own computer or server.
 <img src="docs/public/images/home.webp" width="100%" alt="Home: open jobs, new candidates, interviews, offers, the hiring funnel and your next activities">
 
 </div>
+
+## How it works
+
+<img src="docs/public/images/hiring-flow.svg" width="100%" alt="The hiring process: make a job, publish it, get candidates, screen, move stages, interview, hire and read reports">
+
+[More about the flow](docs/start/how-it-works.md)
 
 ## Install
 
