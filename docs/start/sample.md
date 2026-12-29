@@ -1,6 +1,6 @@
 # Try the sample agency
 
-You can fill a new installation with sample records. The sample agency has 6 clients, 8 jobs and 24 candidates. All people and companies are invented.
+You can fill a new installation with sample records. The sample agency has 6 clients, 12 jobs and 36 candidates. All people and companies are invented.
 
 ::: warning
 Use the sample only on your own computer. Its password is public. The command does not run when `APP_ENV` is `production`.
@@ -28,6 +28,8 @@ composer start
 | `marcus@openats.test` | Manager | All records and reports, no administration |
 | `leila@openats.test` | Recruiter | Daily work, no reports |
 | `ben@openats.test` | Viewer | Records and reports, no changes |
+
+![Home of the sample agency](/images/home.webp)
 
 The sample career page is at `http://127.0.0.1:8000/careers/bright-path`.
 

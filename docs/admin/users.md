@@ -21,6 +21,8 @@ Ask the person to change the password in their profile.
 | Recruiter | See, make, change and export records. Cannot delete. Cannot see reports |
 | Viewer | See records and reports. Cannot change anything |
 
+![The roles](/images/roles.webp)
+
 To make your own role, open **Administration > Roles** and click **Create Role**. Then choose each permission.
 
 ## Stop access

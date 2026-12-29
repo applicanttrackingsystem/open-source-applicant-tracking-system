@@ -34,11 +34,15 @@ use App\Services\MatchService;
 use App\Services\WorkspaceInstaller;
 use App\Support\RecordEvents;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Filament\Notifications\DatabaseNotification;
+use Filament\Notifications\Notification;
 use Illuminate\Database\Seeder;
+use Illuminate\Notifications\DatabaseNotification as StoredNotification;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /**
  * A busy recruitment agency, to look around in. Every person and company is invented.
@@ -70,6 +74,10 @@ class DemoSeeder extends Seeder
         ['HR Business Partner', 4, 'planning', 'Toronto, Canada', false, 1, 85000, 100000, 'CAD', 3, 2, false],
         ['Finance Controller', 1, 'on_hold', 'Amsterdam, Netherlands', false, 1, 70000, 88000, 'EUR', 41, 1, false],
         ['Customer Support Lead', 0, 'completed', 'London, United Kingdom', false, 1, 38000, 46000, 'GBP', 63, 0, false],
+        ['DevOps Engineer', 5, 'active', 'Berlin, Germany', false, 1, 70000, 90000, 'EUR', 20, 0, true],
+        ['Marketing Manager', 1, 'active', 'Amsterdam, Netherlands', true, 1, 58000, 72000, 'EUR', 15, 1, true],
+        ['Registered Nurse', 3, 'active', 'Bengaluru, India', false, 4, 600000, 900000, 'INR', 11, 2, true],
+        ['Mathematics Teacher', 4, 'active', 'Toronto, Canada', false, 2, 62000, 84000, 'CAD', 8, 0, true],
     ];
 
     private const PEOPLE = [
@@ -98,6 +106,18 @@ class DemoSeeder extends Seeder
         ['Emily Tremblay', 'HR Manager', 'Maple Group', 10, 'Toronto, Canada', 'people', 'Sourced via Form'],
         ['Jonas Lind', 'Finance Manager', 'Nordvik', 12, 'Stockholm, Sweden', 'finance', 'Referral'],
         ['Olivia Bennett', 'Support Team Lead', 'Helpwise', 7, 'London, United Kingdom', 'support', 'Career Page'],
+        ['Felix Wagner', 'DevOps Engineer', 'Nordnetz', 7, 'Hamburg, Germany', 'devops', 'Referral'],
+        ['Zanele Dube', 'Cloud Engineer', 'Table Bay Cloud', 5, 'Cape Town, South Africa', 'devops', 'Career Page'],
+        ['Pavel Novak', 'Site Reliability Engineer', 'Vltava Data', 9, 'Prague, Czechia', 'devops', 'GitHub'],
+        ['Isabel Moreno', 'Marketing Manager', 'Sol y Mar', 8, 'Madrid, Spain', 'marketing', 'Referral'],
+        ['Jack Turner', 'Content Lead', 'Inkwell Media', 5, 'Leeds, United Kingdom', 'marketing', 'Career Page'],
+        ['Anna Kowalska', 'Brand Manager', 'Amber Goods', 6, 'Warsaw, Poland', 'marketing', 'Sourced via Form'],
+        ['Divya Pillai', 'Registered Nurse', 'Garden City Hospital', 6, 'Bengaluru, India', 'nursing', 'Career Page'],
+        ['Samuel Boateng', 'Staff Nurse', 'Coastline Health', 4, 'Accra, Ghana', 'nursing', 'Referral'],
+        ['Kavya Reddy', 'Ward Nurse', 'Pearl Hospital', 3, 'Hyderabad, India', 'nursing', 'Career Page'],
+        ['Michael Chen', 'Mathematics Teacher', 'Pacific Academy', 9, 'Vancouver, Canada', 'teaching', 'Career Page'],
+        ['Sarah Levy', 'Physics Teacher', 'Mont Royal School', 7, 'Montreal, Canada', 'teaching', 'Referral'],
+        ['Nathan Brooks', 'Assistant Teacher', 'Lakeshore School', 2, 'Toronto, Canada', 'teaching', 'Career Page'],
     ];
 
     private const SKILLS = [
@@ -109,12 +129,25 @@ class DemoSeeder extends Seeder
         'people' => ['Project Management'],
         'finance' => ['Accounting', 'Data Analysis'],
         'support' => ['Customer Service', 'Project Management'],
+        'devops' => ['Docker', 'Kubernetes', 'AWS', 'Python'],
+        'marketing' => ['Project Management', 'Sales', 'Data Analysis'],
+        'nursing' => ['Customer Service'],
+        'teaching' => ['Project Management', 'Data Analysis'],
+    ];
+
+    /** Department and industry of each kind of work. */
+    private const FIELD = [
+        'backend' => ['Engineering', 'Software Development'], 'frontend' => ['Engineering', 'Software Development'], 'devops' => ['Infrastructure', 'Information Technology'],
+        'design' => ['Product', 'Software Development'], 'data' => ['Analytics', 'Information Technology'], 'operations' => ['Operations', 'Healthcare'],
+        'people' => ['Human Resources', 'Professional Services'], 'finance' => ['Finance', 'Finance'], 'support' => ['Customer Support', 'Retail'],
+        'marketing' => ['Marketing', 'Marketing'], 'nursing' => ['Nursing', 'Healthcare'], 'teaching' => ['Teaching', 'Education'],
     ];
 
     private const STUDY = [
         'backend' => ['BSc', 'Computer Science'], 'frontend' => ['BSc', 'Web Engineering'], 'design' => ['BA', 'Graphic Design'],
         'data' => ['MSc', 'Statistics'], 'operations' => ['MBA', 'Health Management'], 'people' => ['BA', 'Human Resources'],
         'finance' => ['MSc', 'Accounting'], 'support' => ['BA', 'Communication'],
+        'devops' => ['BSc', 'Computer Engineering'], 'marketing' => ['BA', 'Marketing'], 'nursing' => ['BSc', 'Nursing'], 'teaching' => ['BEd', 'Mathematics'],
     ];
 
     private const MATCHES = [
@@ -125,6 +158,10 @@ class DemoSeeder extends Seeder
         [14, 3, 5, 92, null], [15, 3, 4, 83, null], [16, 3, 2, 74, null],
         [17, 4, 7, 89, null], [18, 4, 3, 77, null], [19, 4, 5, 87, null], [20, 4, 1, 61, null],
         [23, 7, 9, 93, null],
+        [24, 8, 7, 92, null], [25, 8, 4, 80, null], [26, 8, 3, 86, null], [4, 8, 1, 71, null],
+        [27, 9, 6, 93, null], [28, 9, 4, 76, null], [29, 9, 2, 73, null],
+        [30, 10, 8, 95, null], [31, 10, 5, 84, null], [32, 10, 3, 78, null],
+        [33, 11, 6, 91, null], [34, 11, 3, 75, null], [35, 11, 1, 59, null],
     ];
 
     private Account $account;
@@ -168,6 +205,7 @@ class DemoSeeder extends Seeder
         $this->interviews($matches, $today);
         $this->mail($candidates, $today);
         $this->extras($clients, $jobs);
+        $this->notifications($today);
     }
 
     private function people(): void
@@ -241,12 +279,17 @@ class DemoSeeder extends Seeder
         $list = [];
 
         foreach (self::PEOPLE as $i => [$name, $position, $company, $years, $place, $track, $source]) {
-            Carbon::setTestNow($today->copy()->subDays(27 - $i)->setTime(9 + $i % 8, ($i * 13) % 60));
+            Carbon::setTestNow($today->copy()->subDays(1 + intdiv((35 - $i) * 27, 35))->setTime(9 + $i % 8, ($i * 13) % 60));
             [$first, $last] = explode(' ', $name);
             [$degree, $subject] = self::STUDY[$track];
+            [$department, $industry] = self::FIELD[$track];
             $candidate = Candidate::query()->create([
                 'account_id' => $this->account->id, 'reference' => 'CAN'.(720100 + $i * 41), 'full_name' => $name, 'first_name' => $first, 'last_name' => $last,
                 'email' => strtolower("{$first}.{$last}@example.com"), 'phone' => sprintf('+1 202 555 01%02d', $i + 10), 'location' => $place,
+                'current_department' => $department, 'industry_id' => Industry::query()->where('name', $industry)->value('id'),
+                'nationalities' => [trim(last(explode(',', $place)))], 'languages' => array_values(array_unique(['English', $this->language($place)])),
+                'graduation_date' => $today->copy()->subYears($years + 1)->startOfYear()->addMonths(5), 'current_salary_frequency' => 'annually', 'expected_salary_frequency' => 'annually',
+                'current_work_type' => 'permanent', 'expected_work_type' => 'permanent', 'current_benefits' => 'Health insurance, 25 days of leave',
                 'current_position' => $position, 'current_company' => $company, 'years_of_experience' => $years,
                 'current_salary' => 38000 + $years * 4500, 'expected_salary' => 44000 + $years * 5000, 'current_salary_currency' => 'USD', 'expected_salary_currency' => 'USD',
                 'notice_period' => [30, 60, 0, 90][$i % 4], 'diploma' => "{$degree} {$subject}", 'university' => trim(explode(',', $place)[0]).' University', 'source' => $source,
@@ -271,6 +314,11 @@ class DemoSeeder extends Seeder
         }
 
         return $list;
+    }
+
+    private function language(string $place): string
+    {
+        return ['Germany' => 'German', 'India' => 'Hindi', 'Turkey' => 'Turkish', 'Japan' => 'Japanese', 'Italy' => 'Italian', 'United Arab Emirates' => 'Arabic', 'Netherlands' => 'Dutch', 'Portugal' => 'Portuguese', 'Pakistan' => 'Urdu', 'France' => 'French', 'Argentina' => 'Spanish', 'Kenya' => 'Swahili', 'Canada' => 'French', 'Sweden' => 'Swedish', 'Czechia' => 'Czech', 'Spain' => 'Spanish', 'Poland' => 'Polish'][trim(last(explode(',', $place)))] ?? 'English';
     }
 
     private function resume(Candidate $candidate): void
@@ -358,6 +406,10 @@ class DemoSeeder extends Seeder
             ['Call Volt Energy about new jobs', 'call', -1, 11, 20, 'medium', $clients[5], 'open'],
             ['First call with Lucas Meyer', 'call', -6, 10, 30, 'medium', $candidates[1], 'done'],
             ['Kick-off with Skyline Travel', 'meeting', -14, 14, 60, 'high', $clients[2], 'done'],
+            ['Interview: Felix Wagner and Volt Energy', 'interview', -9, 10, 60, 'high', $candidates[24], 'done'],
+            ['Interview: Divya Pillai and Medilink', 'interview', -7, 15, 45, 'high', $candidates[30], 'done'],
+            ['Interview: Michael Chen and Brightway', 'interview', -4, 13, 45, 'medium', $candidates[33], 'done'],
+            ['Interview: Isabel Moreno and Greenfield', 'interview', -3, 11, 60, 'high', $candidates[27], 'done'],
         ] as $n => [$title, $type, $days, $hour, $minutes, $priority, $about, $status]) {
             $activity = Activity::query()->create([
                 'account_id' => $this->account->id, 'title' => $title, 'type' => $type, 'entity_type' => $about?->getMorphClass(), 'entity_id' => $about?->getKey(),
@@ -423,6 +475,25 @@ class DemoSeeder extends Seeder
             EmailMessage::query()->create([
                 'account_id' => $this->account->id, 'integration_id' => $mailbox->id, 'folder' => $folder, 'from_email' => $from, 'to_emails' => $to, 'subject' => $subject, 'body' => "<p>{$body}</p>",
                 'entity_type' => $about?->getMorphClass(), 'entity_id' => $about?->getKey(), 'sent_at' => $today->copy()->subHours($hours),
+            ]);
+        }
+    }
+
+    private function notifications(Carbon $today): void
+    {
+        // The moves above told people about themselves. Only the messages below are new.
+        StoredNotification::query()->whereNull('read_at')->update(['read_at' => $today]);
+
+        foreach ([
+            ['New application', 'Divya Pillai applied for Registered Nurse.', 2, false],
+            ['Candidate moved', 'Marcus Reid moved Isabel Moreno to Offered.', 5, false],
+            ['You have a new activity', 'Leila Farouk added you to "Meet the Medilink team".', 22, false],
+            ['Interview answers received', 'Lucas Meyer answered your questions.', 48, true],
+        ] as [$title, $body, $hours, $read]) {
+            $this->team[0]->notifications()->create([
+                'id' => (string) Str::uuid(), 'type' => DatabaseNotification::class,
+                'data' => Notification::make()->title($title)->body($body)->getDatabaseMessage(),
+                'read_at' => $read ? $today : null, 'created_at' => $today->copy()->subHours($hours), 'updated_at' => $today->copy()->subHours($hours),
             ]);
         }
     }

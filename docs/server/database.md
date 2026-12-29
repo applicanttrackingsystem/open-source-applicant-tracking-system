@@ -1,6 +1,22 @@
 # Database and SQL files
 
-The installer makes all tables. Usually you do not need the SQL files.
+Your records are in your own MySQL server. The installer makes the database and all tables. Usually you do not need the SQL files.
+
+## Which database the app uses
+
+These lines in the file `.env` decide it:
+
+```ini
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=open_ats
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+The values here are the standard values. MySQL from Homebrew has the user `root` without a password. On a server, make a separate user with a strong password.
+
+## The SQL files
 
 If you cannot run commands on your server, use the files in the folder `database/sql`:
 

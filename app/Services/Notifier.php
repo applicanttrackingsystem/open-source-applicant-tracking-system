@@ -31,9 +31,10 @@ class Notifier
         }
 
         if (self::wants($user, 'app', $event)) {
-            Notification::make()->title($title)->body($body)
+            // Written at once: a computer without a queue worker must show it too.
+            $user->notifyNow(Notification::make()->title($title)->body($body)
                 ->actions($url ? [Action::make('open')->label('Open')->url($url)] : [])
-                ->sendToDatabase($user);
+                ->toDatabase());
         }
 
         if (self::wants($user, 'email', $event)) {

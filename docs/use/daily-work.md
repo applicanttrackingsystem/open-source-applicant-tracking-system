@@ -7,11 +7,11 @@ This page shows one hire from the first call to the first day. Each step has a l
 3. **Publish the job.** Set the status to **Active** and turn on **Publish to career page**. [More](/admin/career-page)
 4. **Add candidates.** Upload resumes, or wait for applications. [More](/use/candidates)
 5. **Put candidates on the job.** Open the job and click **Add Candidate**. [More](/use/pipeline)
-6. **Move candidates.** Open the board. Drag each card to its next stage. [More](/use/pipeline)
+6. **Move candidates.** Click **Move** and choose the next stage. You can also drag cards on the board. [More](/use/pipeline)
 7. **Do interviews.** Plan them as activities, or send questions by link. [More](/use/interviews)
-8. **Hire.** Drag the card to **Hired**. The person now shows under **Placements**. [More](/use/placements)
+8. **Hire.** Move the candidate to **Hired**. The person now shows under **Placements**. [More](/use/placements)
 
-![The board of one job. Each column is a stage](/images/job-board.webp)
+![The candidates of one job, with the stage of each person](/images/job-candidates.webp)
 
 ## Buttons you find on most lists
 

@@ -1,5 +1,7 @@
 # Interviews and scorecards
 
+![The interviews of one candidate](/images/candidate-interview.webp)
+
 ## Interview by link
 
 The candidate answers your questions alone, in writing or by voice.

@@ -17,6 +17,7 @@ use App\Filament\Resources\RelationManagers\AttachmentsRelationManager;
 use App\Filament\Resources\RelationManagers\EmailsRelationManager;
 use App\Filament\Resources\RelationManagers\HistoryRelationManager;
 use App\Filament\Resources\RelationManagers\NotesRelationManager;
+use App\Filament\Support\Avatar;
 use App\Models\Attachment;
 use App\Models\Candidate;
 use App\Models\Folder;
@@ -542,14 +543,7 @@ class CandidateInfolist
                                 ->visibility('private')
                                 ->imageSize(72)
                                 ->circular()
-                                ->visible(fn (Candidate $record): bool => filled($record->photo_path)),
-                            TextEntry::make('initials')
-                                ->hiddenLabel()
-                                ->state(fn (Candidate $record): string => $record->initials())
-                                ->badge()
-                                ->color('primary')
-                                ->size(TextSize::Large)
-                                ->visible(fn (Candidate $record): bool => blank($record->photo_path)),
+                                ->defaultImageUrl(fn (Candidate $record): string => Avatar::url($record->full_name)),
                             Actions::make([
                                 self::editPhotoAction()
                                     ->label('Change photo')

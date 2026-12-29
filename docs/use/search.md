@@ -15,6 +15,8 @@ Type in the **Search** field at the top of any page. It finds candidates, jobs, 
 3. Type keywords, or click a criterion: skills, location, experience, education, candidate details, salary or ATS details.
 4. Click **Search**.
 
+![Search results](/images/search-results.webp)
+
 You can use these words between keywords:
 
 | You type | You get people with |

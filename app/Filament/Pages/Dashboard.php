@@ -8,6 +8,8 @@ use App\Filament\Widgets\AgencyNotifications;
 use App\Filament\Widgets\AgencyPerformanceChart;
 use App\Filament\Widgets\AgencyRecentActions;
 use App\Filament\Widgets\AgencyTopPerformers;
+use App\Filament\Widgets\HiringFunnelChart;
+use App\Filament\Widgets\KpiOverview;
 use App\Support\Onboarding as OnboardingState;
 use Filament\Pages\Dashboard as BaseDashboard;
 use Filament\Schemas\Components\View;
@@ -65,12 +67,14 @@ class Dashboard extends BaseDashboard
     public function getWidgets(): array
     {
         $all = [
-            'notifications' => AgencyNotifications::class,
-            'top_performers' => AgencyTopPerformers::class,
-            'recent_actions' => AgencyRecentActions::class,
-            'my_activities' => AgencyMyActivities::class,
-            'performance' => AgencyPerformanceChart::class,
+            'numbers' => KpiOverview::class,
+            'funnel' => HiringFunnelChart::class,
             'jobs' => AgencyJobsChart::class,
+            'top_performers' => AgencyTopPerformers::class,
+            'my_activities' => AgencyMyActivities::class,
+            'recent_actions' => AgencyRecentActions::class,
+            'performance' => AgencyPerformanceChart::class,
+            'notifications' => AgencyNotifications::class,
         ];
 
         $enabled = auth()->user()?->account?->setting('dashboard.widgets');

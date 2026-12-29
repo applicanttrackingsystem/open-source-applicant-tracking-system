@@ -2,7 +2,7 @@
 
 A **match** is one candidate on one job. A **pipeline** is the list of stages that a match goes through.
 
-![The board of one job](/images/job-board.webp)
+![The candidates of one job](/images/job-candidates.webp)
 
 ## The stages
 
@@ -18,8 +18,8 @@ You can also open a candidate and click **Match to a job**.
 
 ## Move a candidate
 
-- On the board, drag the card to the next column.
-- In a list, click **Move** and choose the stage.
+- In the list, click **Move** and choose the stage.
+- Or click **Board view** and drag the card to the next column.
 
 The app saves who moved the card and when. The reports use these dates.
 

@@ -20,12 +20,14 @@ class DashboardWidgets extends AccountSettingPage
     public static function catalog(): array
     {
         return [
-            'notifications' => 'Notifications',
-            'top_performers' => 'Top performers',
-            'recent_actions' => 'Recent actions',
-            'my_activities' => 'My activities',
-            'performance' => 'Performance chart',
+            'numbers' => 'Key numbers',
+            'funnel' => 'Hiring funnel',
             'jobs' => 'Jobs chart',
+            'top_performers' => 'Top performers',
+            'my_activities' => 'My activities',
+            'recent_actions' => 'Recent actions',
+            'performance' => 'Performance chart',
+            'notifications' => 'Notifications',
         ];
     }
 

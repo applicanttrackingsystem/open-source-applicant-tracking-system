@@ -28,7 +28,7 @@ class HiringFunnelChart extends ChartWidget
                 [
                     'label' => 'Candidates',
                     'data' => $stages->map(fn (JobPipelineStage $stage) => (int) ($counts[$stage->id] ?? 0))->all(),
-                    'backgroundColor' => '#28B85B',
+                    'backgroundColor' => '#1976D2',
                 ],
             ],
             'labels' => $stages->pluck('name')->all(),
@@ -38,5 +38,14 @@ class HiringFunnelChart extends ChartWidget
     protected function getType(): string
     {
         return 'bar';
+    }
+
+    protected function getOptions(): array
+    {
+        return [
+            'indexAxis' => 'y',
+            'plugins' => ['legend' => ['display' => false]],
+            'scales' => ['x' => ['ticks' => ['precision' => 0]]],
+        ];
     }
 }

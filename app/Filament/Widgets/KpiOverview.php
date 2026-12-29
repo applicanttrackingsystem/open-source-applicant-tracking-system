@@ -3,6 +3,8 @@
 namespace App\Filament\Widgets;
 
 use App\Enums\JobStatus;
+use App\Filament\Resources\Candidates\CandidateResource;
+use App\Filament\Resources\Jobs\JobResource;
 use App\Models\Activity;
 use App\Models\Candidate;
 use App\Models\Job;
@@ -15,20 +17,26 @@ class KpiOverview extends StatsOverviewWidget
 {
     protected static ?int $sort = 1;
 
+    protected int|string|array $columnSpan = 'full';
+
+    protected int|array|null $columns = ['default' => 2, 'lg' => 5];
+
     protected function getStats(): array
     {
         $openJobs = Job::query()->where('status', JobStatus::Active->value)->where('is_archived', false)->count();
         $candidates = Candidate::query()->where('created_at', '>=', now()->startOfMonth())->count();
         $interviews = Activity::query()->where('type', 'interview')->where('starts_at', '>=', now()->startOfMonth())->count();
-        $offers = JobMatch::query()->whereHas('stage', fn ($q) => $q->where('key_stage', 'offer'))->count();
+        $offers = JobMatch::query()->where('is_dropped', false)->whereHas('stage', fn ($q) => $q->where('key_stage', 'offer'))->count();
         $placed = JobMatch::query()->whereHas('stage', fn ($q) => $q->where('key_stage', 'placed'))->where('is_dropped', false)->count();
 
         return [
-            Stat::make('Open Jobs', (string) $openJobs)
-                ->description('Active, not archived')
+            Stat::make('Open jobs', (string) $openJobs)
+                ->url(JobResource::getUrl())
+                ->description('Active now')
                 ->descriptionIcon('heroicon-m-briefcase')
                 ->color('primary'),
-            Stat::make('Candidates added', (string) $candidates)
+            Stat::make('New candidates', (string) $candidates)
+                ->url(CandidateResource::getUrl())
                 ->description('This month')
                 ->descriptionIcon('heroicon-m-user-plus')
                 ->color('info'),
@@ -37,11 +45,11 @@ class KpiOverview extends StatsOverviewWidget
                 ->descriptionIcon('heroicon-m-calendar-days')
                 ->color('warning'),
             Stat::make('Offers', (string) $offers)
-                ->description('Candidates at offer stage')
+                ->description('Waiting for an answer')
                 ->descriptionIcon('heroicon-m-document-check')
                 ->color('info'),
             Stat::make(Terminology::placedWord(), (string) $placed)
-                ->description(Terminology::placements().' in a placed stage')
+                ->description('All time')
                 ->descriptionIcon('heroicon-m-check-badge')
                 ->color('success'),
         ];

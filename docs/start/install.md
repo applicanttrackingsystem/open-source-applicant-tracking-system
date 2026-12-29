@@ -70,16 +70,25 @@ You do not have to make the database. The installer makes it if your MySQL user 
 php artisan app:install
 ```
 
-The installer makes the tables. Then it asks for:
+The installer makes the database `open_ats` and its tables. Then it asks for:
 
 1. The name of your company or agency.
 2. Who you hire for: your own company or clients.
 3. Your name, email and password.
 
-You become the first administrator.
+You become the first administrator. There is no standard password: you use the one that you type here.
+
+At the end you see this:
+
+```text
+  Open ATS is ready.
+  1. Start it:  composer start
+  2. Open:      http://127.0.0.1:8000/login
+  Email:    you@example.com
+```
 
 ::: tip Look around first
-Run `php artisan app:install --demo` as an alternative. It adds sample jobs and candidates. Read [Try the sample agency](/start/sample).
+Run `php artisan app:install --demo` as an alternative. It adds 12 jobs and 36 invented candidates. Sign in with `demo@openats.test` and the password `password`. Read [Try the sample agency](/start/sample).
 :::
 
 ## Step 5. Start the app
@@ -88,9 +97,23 @@ Run `php artisan app:install --demo` as an alternative. It adds sample jobs and 
 composer start
 ```
 
-Open `http://127.0.0.1:8000/login` and [sign in](/start/sign-in).
+Open `http://127.0.0.1:8000/login`. This page opens:
+
+![The sign-in page](/images/login.webp)
+
+Now [sign in for the first time](/start/sign-in).
 
 To stop the app, press `Ctrl` + `C`.
+
+## Where your data is
+
+| Data | Place |
+|---|---|
+| Records | Your MySQL server, in the database `open_ats` |
+| Resumes, photos and other files | The folder `storage/app` |
+| Settings and passwords of the app | The file `.env`. Do not share it |
+
+To look at the tables, use a program such as phpMyAdmin or TablePlus, or read [Database and SQL files](/server/database).
 
 ## If something goes wrong
 

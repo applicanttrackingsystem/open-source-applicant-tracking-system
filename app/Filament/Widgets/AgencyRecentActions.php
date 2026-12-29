@@ -10,7 +10,7 @@ use Filament\Widgets\TableWidget;
 
 class AgencyRecentActions extends TableWidget
 {
-    protected static ?int $sort = 3;
+    protected static ?int $sort = 6;
 
     protected static ?string $heading = 'Recent actions';
 
@@ -18,6 +18,6 @@ class AgencyRecentActions extends TableWidget
 
     public function table(Table $table): Table
     {
-        return $table->query(Candidate::query()->latest()->limit(10))->columns([TextColumn::make('full_name')->label('Candidates')->url(fn (Candidate $r) => CandidateResource::getUrl('view', ['record' => $r])), TextColumn::make('current_position')->label('Position'), TextColumn::make('created_at')->dateTime()->label('Added')])->paginated(false);
+        return $table->query(Candidate::query()->latest()->limit(5))->columns([TextColumn::make('full_name')->label('Candidates')->url(fn (Candidate $r) => CandidateResource::getUrl('view', ['record' => $r])), TextColumn::make('current_position')->label('Position'), TextColumn::make('created_at')->dateTime()->label('Added')])->paginated(false);
     }
 }

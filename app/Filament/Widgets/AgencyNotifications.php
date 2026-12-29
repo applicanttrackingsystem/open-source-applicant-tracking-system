@@ -9,7 +9,7 @@ use Illuminate\Notifications\DatabaseNotification;
 
 class AgencyNotifications extends TableWidget
 {
-    protected static ?int $sort = 1;
+    protected static ?int $sort = 8;
 
     protected static ?string $heading = 'Notifications';
 
