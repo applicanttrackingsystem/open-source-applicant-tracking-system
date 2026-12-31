@@ -17,6 +17,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Project contact
+    |--------------------------------------------------------------------------
+    |
+    | Email for the Open ATS maintainers — shown in-app (Administration >
+    | Support) so users can request an integration or ask for help.
+    |
+    */
+
+    'contact_email' => env('APP_CONTACT_EMAIL', 'applicanttrackingsystem111@gmail.com'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |
