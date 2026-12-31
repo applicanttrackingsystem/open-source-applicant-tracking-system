@@ -47,8 +47,11 @@ class Support extends Page
     protected function getHeaderActions(): array
     {
         $address = auth()->user()->account->setting('support.email');
+        $project = config('app.contact_email');
 
         return [
+            Action::make('integration')->label('Ask for an integration')->icon('heroicon-o-puzzle-piece')->color('gray')->visible(filled($project))
+                ->url('mailto:'.$project.'?'.http_build_query(['subject' => 'Integration request — '.config('app.name')], '', '&', PHP_QUERY_RFC3986)),
             Action::make('report')->label('Report a problem')->icon('heroicon-o-envelope')->visible(filled($address))
                 ->url('mailto:'.$address.'?'.http_build_query(['subject' => 'Problem in '.config('app.name'), 'body' => "What happened:\n\n\nWhat I expected:\n\n\n---\n".collect($this->system())->map(fn ($value, $label) => "{$label}: {$value}")->implode("\n")], '', '&', PHP_QUERY_RFC3986)),
             Action::make('contact')->label('Support contact')->icon('heroicon-o-lifebuoy')->color('gray')
@@ -90,6 +93,16 @@ class Support extends Page
                     ->schema(collect($steps)->map(fn (string $step, int $index) => Text::make(($index + 1).'. '.Terminology::text($step)))->all()))->values()->all()),
                 ...(ApiTokensResource::canAccess() ? [Actions::make([Action::make('api')->label('API documentation')->link()->url(ApiTokensResource::getUrl())])] : []),
             ]),
+            ...(filled(config('app.contact_email')) ? [
+                Section::make('Open ATS project')->icon('heroicon-o-puzzle-piece')
+                    ->description('Open ATS is open source. Want an integration with your system, or need a hand? Write to the maintainers.')
+                    ->schema([
+                        Actions::make([
+                            Action::make('project_email')->label(config('app.contact_email'))->icon('heroicon-o-envelope')->link()
+                                ->url('mailto:'.config('app.contact_email').'?'.http_build_query(['subject' => 'Integration request — '.config('app.name')], '', '&', PHP_QUERY_RFC3986)),
+                        ]),
+                    ]),
+            ] : []),
             Section::make('Status')->icon('heroicon-o-signal')->description('Checked just now.')->inlineLabel()->schema(
                 collect(SystemHealth::checks())->map(fn (array $check, string $label) => $line($label, $check['text'])->badge()->color($check['ok'] ? 'success' : 'warning'))->values()->all()
             ),

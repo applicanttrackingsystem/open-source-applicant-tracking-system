@@ -192,6 +192,10 @@ More answers: [Fix a problem](docs/help/problems.md). You can also [open an issu
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md). For a security problem, read [SECURITY.md](SECURITY.md) first and do not open an issue.
 
+## Contact
+
+Want an integration with your system, or need help setting Open ATS up? Email us at **[applicanttrackingsystem111@gmail.com](mailto:applicanttrackingsystem111@gmail.com)**.
+
 ## License
 
 [MIT](LICENSE). Built with [Laravel](https://laravel.com) and [Filament](https://filamentphp.com).

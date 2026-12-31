@@ -49,6 +49,12 @@ class CandidateForm
                         ->email()
                         ->maxLength(254)
                         ->validationMessages(['email' => 'The Email field must be a valid email']),
+                    Select::make('phone_country')
+                        ->label('Phone country')
+                        ->options(Options::phoneCountries())
+                        ->searchable()
+                        ->native(false)
+                        ->placeholder('None'),
                     TextInput::make('phone')
                         ->label('Phone')
                         ->tel()
