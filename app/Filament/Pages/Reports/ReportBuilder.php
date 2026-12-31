@@ -21,6 +21,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * Custom report builder: pick an entity, columns, a date range and an optional
@@ -240,7 +241,7 @@ class ReportBuilder extends Page implements HasForms
         ];
     }
 
-    public function exportCsv(): \Symfony\Component\HttpFoundation\StreamedResponse
+    public function exportCsv(): StreamedResponse
     {
         $result = $this->result();
         $filename = 'report-'.$result['entity'].'-'.now()->format('Ymd-His').'.csv';
