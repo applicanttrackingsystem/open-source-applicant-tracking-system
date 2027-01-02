@@ -60,13 +60,13 @@ class AdministrationResourcesTest extends TestCase
             ->callAction(TestAction::make('create')->table(), ['name' => 'Rust'])
             ->assertHasNoFormErrors();
         Livewire::test(ManageRoles::class)
-            ->callAction(TestAction::make('create')->table(), ['name' => 'Coordinator'])
+            ->callAction(TestAction::make('create')->table(), ['name' => 'Night Shift'])
             ->assertHasNoFormErrors();
         Livewire::test(ManageEmailTemplates::class)
             ->callAction(TestAction::make('create')->table(), ['name' => 'Intro', 'subject' => 'Hello', 'body' => 'Hi there'])
             ->assertHasNoFormErrors();
 
-        foreach ([['user_groups', 'Sourcers'], ['tags', 'Priority'], ['skills', 'Rust'], ['roles', 'Coordinator'], ['email_templates', 'Intro']] as [$table, $name]) {
+        foreach ([['user_groups', 'Sourcers'], ['tags', 'Priority'], ['skills', 'Rust'], ['roles', 'Night Shift'], ['email_templates', 'Intro']] as [$table, $name]) {
             $this->assertDatabaseHas($table, ['name' => $name]);
         }
     }

@@ -46,7 +46,7 @@ class AdministrationSettingsTest extends TestCase
             ->assertSuccessful()
             ->assertSeeText('Roles & permissions')
             ->assertSeeText('Users: 1')
-            ->assertSeeText('Roles: 4')
+            ->assertSeeText('Roles: 8')
             ->assertSeeText('Open account details')
             ->assertSee('/administration/account', false);
         $this->get('/administration/account')->assertSuccessful()->assertSee('Two-factor authentication');

@@ -142,7 +142,7 @@ class JobsTable
                         ->icon('heroicon-o-archive-box')
                         ->requiresConfirmation()
                         ->action(fn ($records) => $records->each(fn (Job $record) => $record->forceFill(['is_archived' => true])->save())),
-                    BulkAction::make('owner')->authorize(fn (): bool => (bool) auth()->user()?->hasPermission('jobs.edit'))
+                    BulkAction::make('owner')->authorize(fn (): bool => (bool) auth()->user()?->hasPermission('jobs.transfer'))
                         ->label('Edit owner')
                         ->form([Select::make('owner_id')->options(fn () => User::query()->where('account_id', auth()->user()?->account_id)->get()->mapWithKeys(fn (User $u) => [$u->id => $u->displayName()]))->required()])
                         ->action(fn ($records, array $data) => $records->each(fn (Job $record) => $record->forceFill(['owner_id' => $data['owner_id']])->save())),

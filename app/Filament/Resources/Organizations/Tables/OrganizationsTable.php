@@ -134,14 +134,14 @@ class OrganizationsTable
                             $stage = OrganizationStage::query()->findOrFail($data['stage_id']);
                             app(StageService::class)->moveOrganization($record, $stage);
                         }),
-                    Action::make('archive')->authorize(fn (): bool => (bool) auth()->user()?->hasPermission('organizations.edit'))
+                    Action::make('archive')->authorize(fn (): bool => (bool) auth()->user()?->hasPermission('organizations.archive'))
                         ->label('Archive')
                         ->icon('heroicon-o-archive-box')
                         ->requiresConfirmation()
                         ->action(function (Organization $record) {
                             $record->forceFill(['is_archived' => true])->save();
                         }),
-                    Action::make('restore')->authorize(fn (): bool => (bool) auth()->user()?->hasPermission('organizations.edit'))
+                    Action::make('restore')->authorize(fn (): bool => (bool) auth()->user()?->hasPermission('organizations.archive'))
                         ->label('Restore')
                         ->icon('heroicon-o-arrow-uturn-left')
                         ->visible(fn (Organization $record) => $record->is_archived)
@@ -152,12 +152,12 @@ class OrganizationsTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    BulkAction::make('archive')->authorize(fn (): bool => (bool) auth()->user()?->hasPermission('organizations.edit'))
+                    BulkAction::make('archive')->authorize(fn (): bool => (bool) auth()->user()?->hasPermission('organizations.archive'))
                         ->label('Archive')
                         ->icon('heroicon-o-archive-box')
                         ->requiresConfirmation()
                         ->action(fn ($records) => $records->each(fn (Organization $record) => $record->forceFill(['is_archived' => true])->save())),
-                    BulkAction::make('owner')->authorize(fn (): bool => (bool) auth()->user()?->hasPermission('organizations.edit'))
+                    BulkAction::make('owner')->authorize(fn (): bool => (bool) auth()->user()?->hasPermission('organizations.transfer'))
                         ->label('Edit owner')
                         ->form([Select::make('owner_id')->options(fn () => User::query()->where('account_id', auth()->user()?->account_id)->get()->mapWithKeys(fn (User $u) => [$u->id => $u->displayName()]))->required()])
                         ->action(fn ($records, array $data) => $records->each(fn (Organization $record) => $record->forceFill(['owner_id' => $data['owner_id']])->save())),

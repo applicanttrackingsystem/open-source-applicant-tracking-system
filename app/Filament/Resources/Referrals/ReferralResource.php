@@ -29,7 +29,7 @@ class ReferralResource extends Resource
     {
         $user = auth()->user();
 
-        return FeatureFlags::enabled('referrals') && $user?->hasPermission('candidates.view') && $user->hasPermission('matches.view');
+        return FeatureFlags::enabled('referrals') && $user?->hasPermission('referrals.view');
     }
 
     public static function canCreate(): bool

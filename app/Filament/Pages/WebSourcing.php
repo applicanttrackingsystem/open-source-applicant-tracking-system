@@ -46,7 +46,7 @@ class WebSourcing extends Page implements HasForms
 
     public static function canAccess(): bool
     {
-        return FeatureFlags::enabled('sourcing') && (bool) auth()->user()?->hasPermission('candidates.view');
+        return FeatureFlags::enabled('sourcing') && (bool) auth()->user()?->hasPermission('sourcing.view');
     }
 
     public function getBreadcrumbs(): array

@@ -17,7 +17,7 @@ class PlacementResource extends Resource
 {
     public static function canAccess(): bool
     {
-        return FeatureFlags::enabled('employment') && (bool) auth()->user()?->hasPermission('candidates.view');
+        return FeatureFlags::enabled('employment') && (bool) auth()->user()?->hasPermission('placements.view');
     }
 
     protected static ?string $model = JobMatch::class;

@@ -13,6 +13,7 @@ use App\Models\Permission;
 use App\Models\Role;
 use App\Models\Skill;
 use App\Models\User;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -44,21 +45,143 @@ class WorkspaceInstaller
         });
     }
 
-    /** @return array{admin: Role, manager: Role, recruiter: Role, viewer: Role} */
+    /** @return array{admin: Role, manager: Role, recruiter: Role, viewer: Role, consultant: Role, accountManager: Role, hiringManager: Role, coordinator: Role} */
     public function roles(Account $account): array
     {
         $this->permissions();
 
+        // Admin is a system role with no permission rows: App\Models\User::isAdmin() short-circuits every check.
         $admin = Role::query()->create(['account_id' => $account->id, 'name' => 'Admin', 'is_system' => true]);
-        $manager = Role::query()->create(['account_id' => $account->id, 'name' => 'Manager']);
-        $recruiter = Role::query()->create(['account_id' => $account->id, 'name' => 'Recruiter']);
-        $viewer = Role::query()->create(['account_id' => $account->id, 'name' => 'Viewer']);
 
-        $this->assignPermissionSet($manager, ['candidates', 'jobs', 'organizations', 'contacts', 'matches', 'activities', 'folders', 'email_templates', 'reports'], ['view', 'create', 'edit', 'delete', 'export', 'import']);
-        $this->assignPermissionSet($recruiter, ['candidates', 'jobs', 'organizations', 'contacts', 'matches', 'activities', 'folders'], ['view', 'create', 'edit', 'export']);
-        $this->assignPermissionSet($viewer, ['candidates', 'jobs', 'organizations', 'contacts', 'matches', 'activities', 'reports'], ['view']);
+        $created = [];
+        foreach ($this->defaultRolePermissions() as $name => $map) {
+            $role = Role::query()->create(['account_id' => $account->id, 'name' => $name, 'is_system' => false]);
+            $this->grant($role, $map);
+            $created[$name] = $role;
+        }
 
-        return compact('admin', 'manager', 'recruiter', 'viewer');
+        return [
+            'admin' => $admin,
+            'manager' => $created['Manager'],
+            'recruiter' => $created['Recruiter'],
+            'viewer' => $created['Viewer'],
+            'consultant' => $created['Consultant'],
+            'accountManager' => $created['Account Manager'],
+            'hiringManager' => $created['Hiring Manager'],
+            'coordinator' => $created['Coordinator'],
+        ];
+    }
+
+    /**
+     * Add any missing permissions and roles to an existing account and resync each default
+     * role to its intended permission set — idempotent, and it drops and reattaches nothing else.
+     * Custom roles the account created, and every user-to-role assignment, are left untouched.
+     */
+    public function syncDefaultRoles(Account $account): void
+    {
+        $this->permissions();
+
+        Role::query()->firstOrCreate(
+            ['account_id' => $account->id, 'name' => 'Admin'],
+            ['is_system' => true],
+        );
+
+        foreach ($this->defaultRolePermissions() as $name => $map) {
+            $role = Role::query()->firstOrCreate(['account_id' => $account->id, 'name' => $name]);
+            $this->grant($role, $map);
+        }
+    }
+
+    /**
+     * The intended permission map (entity => actions) for every default role except Admin.
+     * Shared by install (roles()) and backfill (syncDefaultRoles()) so the two never drift.
+     *
+     * @return array<string, array<string, array<string>>>
+     */
+    public function defaultRolePermissions(): array
+    {
+        return [
+            // Manager: full operator across all modules, minus system settings and Administration.
+            'Manager' => Arr::except($this->matrix(), ['settings', 'administration']),
+
+            // Consultant: works jobs and candidates; may not create clients or touch Administration.
+            'Consultant' => [
+                'organizations' => ['view'],
+                'contacts' => ['view', 'create', 'edit'],
+                'jobs' => ['view', 'create', 'edit', 'export', 'publish'],
+                'candidates' => ['view', 'create', 'edit', 'export'],
+                'matches' => ['view', 'create', 'edit', 'export'],
+                'activities' => ['view', 'create', 'edit'],
+                'folders' => ['view', 'create', 'edit'],
+                'sourcing' => ['view', 'create'],
+                'inbox' => ['view', 'send'],
+                'scorecards' => ['view', 'create', 'edit'],
+                'interviews' => ['view', 'create', 'edit'],
+                'placements' => ['view'],
+                'job_requisitions' => ['view', 'create', 'edit'],
+            ],
+
+            // Recruiter: create, edit and export, but no deletion, ownership transfer or client archiving.
+            'Recruiter' => [
+                'candidates' => ['view', 'create', 'edit', 'export'],
+                'jobs' => ['view', 'create', 'edit', 'export', 'publish'],
+                'organizations' => ['view', 'create', 'edit', 'export'],
+                'contacts' => ['view', 'create', 'edit', 'export'],
+                'matches' => ['view', 'create', 'edit', 'export'],
+                'activities' => ['view', 'create', 'edit', 'export'],
+                'folders' => ['view', 'create', 'edit', 'export'],
+                'placements' => ['view'],
+                'job_requisitions' => ['view', 'create', 'edit'],
+                'referrals' => ['view', 'create', 'edit'],
+                'vendors' => ['view'],
+                'sourcing' => ['view', 'create'],
+                'inbox' => ['view', 'send'],
+                'scorecards' => ['view', 'create', 'edit'],
+                'interviews' => ['view', 'create', 'edit'],
+            ],
+
+            // Viewer: read-only across every module.
+            'Viewer' => [
+                'candidates' => ['view'], 'jobs' => ['view'], 'organizations' => ['view'], 'contacts' => ['view'],
+                'matches' => ['view'], 'activities' => ['view'], 'reports' => ['view'], 'placements' => ['view'],
+                'job_requisitions' => ['view'], 'referrals' => ['view'], 'vendors' => ['view'],
+                'scorecards' => ['view'], 'interviews' => ['view'],
+            ],
+
+            // Account Manager (agency): owns clients and the commercial side; full on orgs, jobs, vendors, referrals.
+            'Account Manager' => [
+                'organizations' => ['view', 'create', 'edit', 'export', 'archive', 'transfer'],
+                'contacts' => ['view', 'create', 'edit', 'export'],
+                'jobs' => ['view', 'create', 'edit', 'export', 'publish', 'transfer'],
+                'candidates' => ['view', 'create', 'edit', 'export'],
+                'matches' => ['view', 'create', 'edit', 'export'],
+                'activities' => ['view', 'create', 'edit', 'export'],
+                'folders' => ['view', 'create', 'edit'],
+                'reports' => ['view', 'export'],
+                'vendors' => ['view', 'create', 'edit'],
+                'referrals' => ['view', 'create', 'edit'],
+                'placements' => ['view', 'edit', 'export'],
+                'job_requisitions' => ['view', 'create', 'edit', 'approve'],
+                'inbox' => ['view', 'send'],
+                'scorecards' => ['view', 'create', 'edit'],
+                'interviews' => ['view', 'create', 'edit'],
+            ],
+
+            // Hiring Manager: reviews and moves candidates on their jobs; no record deletion or client access.
+            'Hiring Manager' => [
+                'jobs' => ['view'], 'candidates' => ['view'], 'matches' => ['view', 'edit'],
+                'activities' => ['view', 'create'], 'reports' => ['view'],
+                'scorecards' => ['view', 'create'], 'interviews' => ['view', 'create'],
+                'job_requisitions' => ['view', 'create'],
+            ],
+
+            // Coordinator: schedules interviews and moves candidates; no client, deletion or publishing rights.
+            'Coordinator' => [
+                'candidates' => ['view', 'edit'], 'jobs' => ['view'], 'matches' => ['view', 'edit'],
+                'activities' => ['view', 'create', 'edit'], 'folders' => ['view'],
+                'interviews' => ['view', 'create', 'edit'], 'scorecards' => ['view'], 'inbox' => ['view', 'send'],
+            ],
+        ];
     }
 
     /** Pipeline, stages, reasons, industries, skills and email templates. Needs the admin signed in. */
@@ -125,15 +248,40 @@ class WorkspaceInstaller
         return $pipeline;
     }
 
+    /**
+     * The whole permission catalogue: every module an account has, and the actions it supports.
+     * Roles are assembled from subsets of this map, and every code here is created by permissions().
+     *
+     * @return array<string, array<string>>
+     */
+    public function matrix(): array
+    {
+        return [
+            'candidates' => ['view', 'create', 'edit', 'delete', 'export', 'import'],
+            'jobs' => ['view', 'create', 'edit', 'delete', 'export', 'import', 'publish', 'transfer'],
+            'organizations' => ['view', 'create', 'edit', 'delete', 'export', 'import', 'archive', 'transfer'],
+            'contacts' => ['view', 'create', 'edit', 'delete', 'export', 'import'],
+            'matches' => ['view', 'create', 'edit', 'delete', 'export', 'import'],
+            'activities' => ['view', 'create', 'edit', 'delete', 'export', 'import'],
+            'folders' => ['view', 'create', 'edit', 'delete', 'export', 'import'],
+            'email_templates' => ['view', 'create', 'edit', 'delete', 'export', 'import'],
+            'reports' => ['view', 'create', 'edit', 'delete', 'export', 'import'],
+            'settings' => ['view', 'create', 'edit', 'delete', 'export', 'import'],
+            'administration' => ['view', 'create', 'edit', 'delete', 'export', 'import'],
+            'placements' => ['view', 'edit', 'export'],
+            'job_requisitions' => ['view', 'create', 'edit', 'delete', 'approve'],
+            'referrals' => ['view', 'create', 'edit', 'delete'],
+            'vendors' => ['view', 'create', 'edit', 'delete'],
+            'sourcing' => ['view', 'create'],
+            'inbox' => ['view', 'send'],
+            'scorecards' => ['view', 'create', 'edit', 'delete'],
+            'interviews' => ['view', 'create', 'edit', 'delete'],
+        ];
+    }
+
     protected function permissions(): void
     {
-        $entities = [
-            'candidates', 'jobs', 'organizations', 'contacts', 'matches', 'activities',
-            'folders', 'email_templates', 'reports', 'settings', 'administration',
-        ];
-        $actions = ['view', 'create', 'edit', 'delete', 'export', 'import'];
-
-        foreach ($entities as $entity) {
+        foreach ($this->matrix() as $entity => $actions) {
             foreach ($actions as $action) {
                 Permission::query()->firstOrCreate(
                     ['code' => "{$entity}.{$action}"],
@@ -143,16 +291,38 @@ class WorkspaceInstaller
         }
     }
 
-    protected function assignPermissionSet(Role $role, array $entities, array $actions): void
+    /**
+     * Grant a role exactly the codes in an entity => actions map, replacing whatever it had.
+     *
+     * @param  array<string, array<string>>  $map
+     */
+    protected function grant(Role $role, array $map): void
+    {
+        $this->syncCodes($role, $this->codes($map));
+    }
+
+    /**
+     * Flatten an entity => actions map to "entity.action" codes.
+     *
+     * @param  array<string, array<string>>  $map
+     * @return array<string>
+     */
+    protected function codes(array $map): array
     {
         $codes = [];
 
-        foreach ($entities as $entity) {
+        foreach ($map as $entity => $actions) {
             foreach ($actions as $action) {
                 $codes[] = "{$entity}.{$action}";
             }
         }
 
+        return $codes;
+    }
+
+    /** @param array<string> $codes */
+    protected function syncCodes(Role $role, array $codes): void
+    {
         $role->permissions()->sync(Permission::query()->whereIn('code', $codes)->pluck('id'));
     }
 

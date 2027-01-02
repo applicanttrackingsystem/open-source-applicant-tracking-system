@@ -13,6 +13,7 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
@@ -45,6 +46,24 @@ class RolesResource extends Resource
     {
         return $schema->components([
             TextInput::make('name')->required()->maxLength(100),
+            Select::make('preset')
+                ->label('Start from an existing role')
+                ->helperText('Copies that role\'s permissions below. You can then adjust them.')
+                ->options(fn (): array => Role::query()
+                    ->where('account_id', auth()->user()->account_id)
+                    ->where('is_system', false)
+                    ->orderBy('name')
+                    ->pluck('name', 'id')
+                    ->all())
+                ->native(false)
+                ->dehydrated(false)
+                ->live()
+                ->afterStateUpdated(function ($state, Set $set): void {
+                    $set('permissions', $state
+                        ? Role::query()->whereKey($state)->first()?->permissions->pluck('id')->all() ?? []
+                        : []);
+                })
+                ->visibleOn('create'),
             Select::make('permissions')->relationship('permissions', 'code')->multiple()->preload()->native(false)->columnSpanFull(),
         ])->columns(2);
     }

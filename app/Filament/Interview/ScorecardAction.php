@@ -17,7 +17,7 @@ class ScorecardAction
         return Action::make('scorecard')
             ->label('Scorecard')
             ->icon('heroicon-o-star')
-            ->authorize(fn (): bool => (bool) auth()->user()?->hasPermission('matches.edit'))
+            ->authorize(fn (): bool => (bool) auth()->user()?->hasPermission('scorecards.create'))
             ->modalHeading(fn (JobMatch $record): string => 'Scorecard for '.$record->candidate?->full_name)
             // Colleagues' scores show only after giving your own, so they do not steer it.
             ->modalContent(fn (JobMatch $record) => view('filament.scorecards.others', [

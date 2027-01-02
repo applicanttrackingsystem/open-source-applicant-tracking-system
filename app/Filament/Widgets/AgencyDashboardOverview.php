@@ -40,7 +40,7 @@ class AgencyDashboardOverview extends Widget
                     TextInput::make('full_name')->label('Full name')->required()->maxLength(225),
                     TextInput::make('display_name')->label('Display name')->required()->maxLength(225),
                     TextInput::make('email')->email()->required()->unique('users', 'email')->maxLength(225),
-                    Select::make('role')->options(['Admin' => 'Admin', 'Manager' => 'Manager', 'Consultant' => 'Consultant', 'Recruiter' => 'Recruiter'])->required()->native(false),
+                    Select::make('role')->options(fn (): array => Role::query()->where('account_id', auth()->user()?->account_id)->orderBy('name')->pluck('name', 'name')->all())->required()->native(false),
                     TextInput::make('location')->maxLength(225),
                     TextInput::make('password')->password()->revealable()->required()->minLength(8)->maxLength(225),
                 ])

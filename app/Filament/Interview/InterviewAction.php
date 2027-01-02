@@ -26,7 +26,7 @@ class InterviewAction
         return Action::make('aiInterview')
             ->label('Interview by link')
             ->icon('heroicon-o-chat-bubble-left-ellipsis')
-            ->authorize(fn (): bool => (bool) auth()->user()?->hasPermission('matches.edit'))
+            ->authorize(fn (): bool => (bool) auth()->user()?->hasPermission('interviews.create'))
             ->modalHeading(fn (JobMatch $record): string => 'Interview for '.$record->candidate?->full_name)
             ->modalDescription('The candidate answers on a private page, in writing or by voice. Answers are saved on their profile. Nothing is scored automatically.')
             ->schema(fn (JobMatch $record): array => [

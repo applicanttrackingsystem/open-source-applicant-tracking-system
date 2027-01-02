@@ -63,7 +63,8 @@ class JobForm
                         ->default('active')
                         ->required()
                         ->native(false),
-                    Toggle::make('is_published')->label('Publish to career page'),
+                    Toggle::make('is_published')->label('Publish to career page')
+                        ->visible(fn (): bool => (bool) auth()->user()?->hasPermission('jobs.publish')),
                 ]),
             Section::make('Details')
                 ->columnSpanFull()

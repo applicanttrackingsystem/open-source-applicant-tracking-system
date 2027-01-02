@@ -122,7 +122,7 @@ class PlacementsTable
                     Action::make('details')
                         ->label('Edit '.strtolower(Terminology::placement()).' details')
                         ->icon('heroicon-o-pencil-square')
-                        ->visible(fn (): bool => (bool) auth()->user()?->hasPermission('candidates.edit'))
+                        ->visible(fn (): bool => (bool) auth()->user()?->hasPermission('placements.edit'))
                         ->modalHeading(fn (JobMatch $record) => $record->candidate?->full_name.' — '.Terminology::placement().' Details')
                         ->fillForm(fn (JobMatch $record) => [
                             'employment_status' => $record->employment_status?->value,

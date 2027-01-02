@@ -31,7 +31,7 @@ class SourcingHub extends Page implements HasTable
 
     public static function canAccess(): bool
     {
-        return FeatureFlags::enabled('sourcing') && (bool) auth()->user()?->hasPermission('candidates.view');
+        return FeatureFlags::enabled('sourcing') && (bool) auth()->user()?->hasPermission('sourcing.view');
     }
 
     protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingLibrary;

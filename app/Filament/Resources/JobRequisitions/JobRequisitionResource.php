@@ -50,12 +50,12 @@ class JobRequisitionResource extends Resource
 
     public static function canAccess(): bool
     {
-        return FeatureFlags::enabled('job_requisitions') && (bool) auth()->user()?->hasPermission('jobs.view');
+        return FeatureFlags::enabled('job_requisitions') && (bool) auth()->user()?->hasPermission('job_requisitions.view');
     }
 
     public static function mayDecide(): bool
     {
-        return (bool) auth()->user()?->hasPermission('administration.edit');
+        return (bool) auth()->user()?->hasPermission('job_requisitions.approve');
     }
 
     /** People follow their own requests; those who decide see all of them. */
@@ -67,7 +67,7 @@ class JobRequisitionResource extends Resource
 
     public static function canCreate(): bool
     {
-        return self::canAccess();
+        return self::canAccess() && (bool) auth()->user()?->hasPermission('job_requisitions.create');
     }
 
     public static function canEdit(Model $record): bool

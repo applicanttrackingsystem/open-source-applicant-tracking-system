@@ -41,7 +41,7 @@ class GithubSourcing extends Page implements HasTable
 
     public static function canAccess(): bool
     {
-        return FeatureFlags::enabled('sourcing') && FeatureFlags::enabled('profile_enrichment') && (bool) auth()->user()?->hasPermission('candidates.view');
+        return FeatureFlags::enabled('sourcing') && FeatureFlags::enabled('profile_enrichment') && (bool) auth()->user()?->hasPermission('sourcing.view');
     }
 
     public function getBreadcrumbs(): array

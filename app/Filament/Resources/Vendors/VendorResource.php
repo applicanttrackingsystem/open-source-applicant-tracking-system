@@ -42,27 +42,27 @@ class VendorResource extends Resource
     {
         $user = auth()->user();
 
-        return FeatureFlags::enabled('vendors') && $user?->hasPermission('jobs.view') && $user->hasPermission('candidates.view');
+        return FeatureFlags::enabled('vendors') && $user?->hasPermission('vendors.view');
     }
 
     private static function mayEdit(): bool
     {
-        return (bool) auth()->user()?->hasPermission('jobs.edit');
+        return (bool) auth()->user()?->hasPermission('vendors.edit');
     }
 
     public static function canCreate(): bool
     {
-        return self::mayEdit();
+        return (bool) auth()->user()?->hasPermission('vendors.create');
     }
 
     public static function canEdit(Model $record): bool
     {
-        return self::mayEdit();
+        return (bool) auth()->user()?->hasPermission('vendors.edit');
     }
 
     public static function canDelete(Model $record): bool
     {
-        return (bool) auth()->user()?->hasPermission('jobs.delete');
+        return (bool) auth()->user()?->hasPermission('vendors.delete');
     }
 
     public static function form(Schema $schema): Schema
