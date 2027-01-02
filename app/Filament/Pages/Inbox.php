@@ -10,6 +10,7 @@ use App\Models\EmailIntegration;
 use App\Models\EmailMessage;
 use App\Models\EmailTemplate;
 use App\Models\Job;
+use App\Support\InboxForwarding;
 use App\Support\MailSettings;
 use App\Support\Terminology;
 use BackedEnum;
@@ -26,6 +27,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\HtmlString;
 use Throwable;
 
 /**
@@ -47,6 +49,11 @@ class Inbox extends Page
 
     protected string $view = 'filament.pages.inbox';
 
+    public static function canAccess(): bool
+    {
+        return (bool) auth()->user()?->hasPermission('inbox.view');
+    }
+
     public string $folder = 'inbox';
 
     public ?int $selectedMessageId = null;
@@ -60,6 +67,18 @@ class Inbox extends Page
                 ->url(fn (): string => EmailTemplatesResource::getUrl()),
             Action::make('integrations')->label('My mailboxes')->icon('heroicon-o-cog-6-tooth')->color('gray')->outlined()
                 ->url(fn (): string => Integrations::getUrl()),
+            Action::make('forwarding')->label('Forwarding address')->icon('heroicon-o-arrow-right-circle')->color('gray')->outlined()
+                ->modalHeading('Candidate forwarding address')
+                ->modalSubmitAction(false)->modalCancelActionLabel('Close')
+                ->modalContent(function (): HtmlString {
+                    if (! InboxForwarding::enabled()) {
+                        return new HtmlString('<p class="text-sm text-gray-500">Forwarding is not set up yet. An administrator sets <code>MAIL_INBOUND_DOMAIN</code> and <code>MAIL_INBOUND_SECRET</code>, then points an inbound-email provider at <code>/api/inbound/email</code>.</p>');
+                    }
+
+                    $address = e((string) InboxForwarding::address(Auth::user()->account));
+
+                    return new HtmlString('<p class="text-sm text-gray-500">Forward candidate emails to this address. Each lands in your Inbox, matched to the candidate it is from — or a new candidate is created from the sender.</p><p class="mt-3 select-all rounded-lg bg-gray-100 px-3 py-2 font-mono text-sm dark:bg-white/10">'.$address.'</p>');
+                }),
             Action::make('checkMail')->label('Check mail')->icon('heroicon-o-arrow-path')->color('gray')->outlined()
                 ->visible(fn (): bool => $this->integrations()->contains(fn (EmailIntegration $mailbox) => $mailbox->isConnected()))
                 ->action(fn () => Integrations::check($this->integrations())),
@@ -76,7 +95,10 @@ class Inbox extends Page
     {
         return EmailMessage::query()
             ->where('account_id', Auth::user()->account_id)
-            ->whereIn('integration_id', EmailIntegration::query()->where('user_id', Auth::id())->select('id'));
+            ->where(fn (Builder $query): Builder => $query
+                ->whereIn('integration_id', EmailIntegration::query()->where('user_id', Auth::id())->select('id'))
+                // Forwarded mail belongs to no single mailbox; the whole workspace sees it.
+                ->orWhereNull('integration_id'));
     }
 
     public function messages(): Collection
@@ -105,6 +127,7 @@ class Inbox extends Page
         return Action::make('compose')
             ->label('Compose')
             ->icon('heroicon-o-pencil-square')
+            ->authorize(fn (): bool => (bool) auth()->user()?->hasPermission('inbox.send'))
             ->modalHeading('New email')
             ->modalWidth('2xl')
             ->modalSubmitActionLabel('Send')

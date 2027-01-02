@@ -115,4 +115,20 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Inbound (candidate forwarding)
+    |--------------------------------------------------------------------------
+    |
+    | Each workspace gets a unique forwarding address at this domain. Point an
+    | inbound-email provider (Mailgun, Postmark, SES, …) at /api/inbound/email
+    | and set the shared secret below; the feature stays off until both are set.
+    |
+    */
+
+    'inbound' => [
+        'domain' => env('MAIL_INBOUND_DOMAIN'),
+        'secret' => env('MAIL_INBOUND_SECRET'),
+    ],
+
 ];
